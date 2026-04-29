@@ -1,2 +1,66 @@
-// Bridge server entry point — implementation in Phase 01 Plan 03
-export {};
+import Fastify from 'fastify';
+import cors from '@fastify/cors';
+import { healthRoutes } from './routes/health.js';
+
+const PORT = parseInt(process.env['GSD_BRIDGE_PORT'] ?? '7340', 10);
+const HOST = '127.0.0.1';
+
+export async function createServer() {
+  const isDev = process.env['NODE_ENV'] !== 'production';
+  const app = Fastify({
+    logger: isDev
+      ? {
+          level: 'debug',
+          transport: { target: 'pino-pretty', options: { colorize: true } },
+        }
+      : { level: 'info' },
+  });
+
+  await app.register(cors, {
+    origin: (origin, cb) => {
+      const allowed = ['http://localhost:5173'];
+      if (origin === undefined || allowed.includes(origin)) {
+        cb(null, true);
+      } else {
+        cb(new Error('Not allowed by CORS'), false);
+      }
+    },
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    credentials: true,
+  });
+
+  await app.register(healthRoutes);
+
+  return app;
+}
+
+const isMain =
+  process.argv[1] !== undefined &&
+  (process.argv[1].endsWith('server.ts') || process.argv[1].endsWith('server.js'));
+
+if (isMain) {
+  const app = await createServer();
+
+  const shutdown = async (signal: string) => {
+    app.log.info({ signal }, 'Received shutdown signal — closing server');
+    try {
+      await app.close();
+      app.log.info('Server closed cleanly');
+      process.exit(0);
+    } catch (err) {
+      app.log.error({ err }, 'Error during shutdown');
+      process.exit(1);
+    }
+  };
+
+  process.on('SIGINT', () => void shutdown('SIGINT'));
+  process.on('SIGTERM', () => void shutdown('SIGTERM'));
+
+  try {
+    await app.listen({ port: PORT, host: HOST });
+    app.log.info(`GSD Bridge daemon listening on http://${HOST}:${PORT}`);
+  } catch (err) {
+    app.log.fatal({ err }, 'Failed to start server');
+    process.exit(1);
+  }
+}
