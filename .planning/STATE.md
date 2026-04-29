@@ -20,6 +20,12 @@
   - [x] Plan 01-03: Bridge HTTP server (2026-04-29)
   - [x] Plan 01-04: SQLite + Drizzle DB (2026-04-29)
   - [x] Plan 01-05: Vite React UI (2026-04-29)
+- [x] Phase 02 planned (5 plans, 3 waves) (2026-04-29)
+  - [ ] Plan 02-01: MDX pipeline + first lesson content
+  - [ ] Plan 02-02: Bridge lessons API + manifest loader + seed
+  - [ ] Plan 02-03: Zustand lesson store + TanStack Query hooks
+  - [ ] Plan 02-04: CourseTree + LessonViewer components + root layout
+  - [ ] Plan 02-05: Lesson route wiring + Phase 02 end-to-end integration
 
 ---
 
@@ -35,7 +41,7 @@
 
 ## Next Action
 
-Run `/gsd:plan-phase 2` to plan Phase 02 — Lesson System.
+Execute Plan 02-01 — MDX pipeline + first lesson content.
 
 ---
 
@@ -44,7 +50,7 @@ Run `/gsd:plan-phase 2` to plan Phase 02 — Lesson System.
 | # | Name | Status |
 |---|------|--------|
 | 01 | Foundation | Complete |
-| 02 | Lesson System | Not started |
+| 02 | Lesson System | Planned |
 | 03 | File Watcher & Unlock Engine | Not started |
 | 04 | GSD Context Dashboard Panel | Not started |
 | 05 | Learning Dashboard | Not started |
