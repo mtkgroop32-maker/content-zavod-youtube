@@ -13,7 +13,7 @@
 - [x] Domain research completed (STACK.md, FEATURES.md, ARCHITECTURE.md, PITFALLS.md)
 - [x] REQUIREMENTS.md defined (9 requirements, v1 scoped)
 - [x] ROADMAP.md created (6 phases)
-- [ ] Phase 01 planned
+- [x] Phase 01 planned (5 plans, 4 waves)
 - [ ] Phase 01 executed
 
 ---
@@ -30,7 +30,7 @@
 
 ## Next Action
 
-Run `/gsd:plan-phase 1` to create the detailed execution plan for Phase 01 (Foundation).
+Run `/gsd:execute-phase 1` to execute Phase 01 Foundation (5 plans across 4 waves).
 
 ---
 
@@ -38,7 +38,7 @@ Run `/gsd:plan-phase 1` to create the detailed execution plan for Phase 01 (Foun
 
 | # | Name | Status |
 |---|------|--------|
-| 01 | Foundation | Not started |
+| 01 | Foundation | Planned — 5 plans ready |
 | 02 | Lesson System | Not started |
 | 03 | File Watcher & Unlock Engine | Not started |
 | 04 | GSD Context Dashboard Panel | Not started |
