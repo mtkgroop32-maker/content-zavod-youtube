@@ -5,6 +5,8 @@ export default defineConfig({
   out: './src/db/migrations',
   dialect: 'sqlite',
   dbCredentials: {
-    url: process.env['GSD_DB_PATH'] ?? `${process.env['USERPROFILE'] ?? process.env['HOME']}/.gsd-learning/progress.db`,
+    url:
+      process.env['GSD_DB_PATH'] ??
+      `${process.env['USERPROFILE'] ?? process.env['HOME']}/.gsd-learning/progress.db`,
   },
 });

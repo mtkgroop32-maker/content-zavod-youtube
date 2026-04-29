@@ -6,9 +6,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext"
   },
-  "references": [
-    { "path": "../shared" }
-  ],
+  "references": [{ "path": "../shared" }],
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]
 }

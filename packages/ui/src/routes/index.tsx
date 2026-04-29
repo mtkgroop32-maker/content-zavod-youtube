@@ -15,8 +15,12 @@ export function IndexComponent() {
   if (isError) {
     return (
       <div style={{ color: '#c0392b' }}>
-        <p><strong>Bridge daemon not running.</strong></p>
-        <p>Start it with: <code>pnpm --filter @gsd/bridge dev</code></p>
+        <p>
+          <strong>Bridge daemon not running.</strong>
+        </p>
+        <p>
+          Start it with: <code>pnpm --filter @gsd/bridge dev</code>
+        </p>
         <p style={{ fontSize: 12, color: '#999' }}>{String(error)}</p>
       </div>
     );

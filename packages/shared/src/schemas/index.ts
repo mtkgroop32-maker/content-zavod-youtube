@@ -78,10 +78,29 @@ export const ProgressRecordSchema = z.object({
 });
 
 export const WatchEventSchema: z.ZodType = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('LESSON_UNLOCKED'), lessonId: z.string(), evidence: z.string(), timestamp: z.number() }),
+  z.object({
+    type: z.literal('LESSON_UNLOCKED'),
+    lessonId: z.string(),
+    evidence: z.string(),
+    timestamp: z.number(),
+  }),
   z.object({ type: z.literal('LESSON_COMPLETED'), lessonId: z.string(), timestamp: z.number() }),
-  z.object({ type: z.literal('CONTEXT_UPDATED'), payload: GSDContextStateSchema, timestamp: z.number() }),
-  z.object({ type: z.literal('FILE_CHANGED'), path: z.string(), event: z.enum(['add', 'change', 'unlink']), timestamp: z.number() }),
-  z.object({ type: z.literal('GIT_COMMIT'), hash: z.string(), message: z.string(), timestamp: z.number() }),
+  z.object({
+    type: z.literal('CONTEXT_UPDATED'),
+    payload: GSDContextStateSchema,
+    timestamp: z.number(),
+  }),
+  z.object({
+    type: z.literal('FILE_CHANGED'),
+    path: z.string(),
+    event: z.enum(['add', 'change', 'unlink']),
+    timestamp: z.number(),
+  }),
+  z.object({
+    type: z.literal('GIT_COMMIT'),
+    hash: z.string(),
+    message: z.string(),
+    timestamp: z.number(),
+  }),
   z.object({ type: z.literal('PING') }),
 ]);
