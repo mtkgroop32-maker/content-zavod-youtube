@@ -2,7 +2,7 @@
 
 **Project:** GSD Learning Platform
 **Initialized:** 2026-04-29
-**Current Phase:** 01 — Foundation (plan 01-01 complete, 4 plans remaining)
+**Current Phase:** 01 — Foundation (plans 01-01, 01-02, 01-03 complete, 2 plans remaining)
 
 ---
 
@@ -17,6 +17,7 @@
 - [ ] Phase 01 executed
   - [x] Plan 01-01: Monorepo scaffold (2026-04-29)
   - [x] Plan 01-02: Shared types (2026-04-29)
+  - [x] Plan 01-03: Bridge HTTP server (2026-04-29)
 
 ---
 
@@ -32,7 +33,7 @@
 
 ## Next Action
 
-Execute Plan 01-02 (TypeScript + ESLint verification, Wave 1 complete after 01-01).
+Execute Plan 01-04 (next Wave 2 plan).
 
 ---
 
@@ -40,7 +41,7 @@ Execute Plan 01-02 (TypeScript + ESLint verification, Wave 1 complete after 01-0
 
 | # | Name | Status |
 |---|------|--------|
-| 01 | Foundation | In Progress — plan 01-01 complete (1/5) |
+| 01 | Foundation | In Progress — plans 01-01, 01-02, 01-03 complete (3/5) |
 | 02 | Lesson System | Not started |
 | 03 | File Watcher & Unlock Engine | Not started |
 | 04 | GSD Context Dashboard Panel | Not started |
