@@ -18,6 +18,7 @@
   - [x] Plan 01-01: Monorepo scaffold (2026-04-29)
   - [x] Plan 01-02: Shared types (2026-04-29)
   - [x] Plan 01-03: Bridge HTTP server (2026-04-29)
+  - [x] Plan 01-04: SQLite + Drizzle DB (2026-04-29)
 
 ---
 
