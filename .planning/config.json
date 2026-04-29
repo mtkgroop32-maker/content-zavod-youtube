@@ -1,0 +1,9 @@
+{
+  "mode": "interactive",
+  "depth": "standard",
+  "parallelization": "sequential",
+  "phases": {
+    "target_count": "5-8",
+    "plans_per_phase": "3-5"
+  }
+}
