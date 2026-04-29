@@ -2,7 +2,7 @@
 
 **Project:** GSD Learning Platform
 **Initialized:** 2026-04-29
-**Current Phase:** None — planning complete, ready to start Phase 01
+**Current Phase:** 01 — Foundation (plan 01-01 complete, 4 plans remaining)
 
 ---
 
@@ -15,6 +15,7 @@
 - [x] ROADMAP.md created (6 phases)
 - [x] Phase 01 planned (5 plans, 4 waves)
 - [ ] Phase 01 executed
+  - [x] Plan 01-01: Monorepo scaffold (2026-04-29)
 
 ---
 
@@ -30,7 +31,7 @@
 
 ## Next Action
 
-Run `/gsd:execute-phase 1` to execute Phase 01 Foundation (5 plans across 4 waves).
+Execute Plan 01-02 (TypeScript + ESLint verification, Wave 1 complete after 01-01).
 
 ---
 
@@ -38,7 +39,7 @@ Run `/gsd:execute-phase 1` to execute Phase 01 Foundation (5 plans across 4 wave
 
 | # | Name | Status |
 |---|------|--------|
-| 01 | Foundation | Planned — 5 plans ready |
+| 01 | Foundation | In Progress — plan 01-01 complete (1/5) |
 | 02 | Lesson System | Not started |
 | 03 | File Watcher & Unlock Engine | Not started |
 | 04 | GSD Context Dashboard Panel | Not started |
