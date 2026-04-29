@@ -16,6 +16,7 @@
 - [x] Phase 01 planned (5 plans, 4 waves)
 - [ ] Phase 01 executed
   - [x] Plan 01-01: Monorepo scaffold (2026-04-29)
+  - [x] Plan 01-02: Shared types (2026-04-29)
 
 ---
 
