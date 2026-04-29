@@ -1,0 +1,23 @@
+{
+  "name": "gsd-learning-platform",
+  "version": "0.0.1",
+  "private": true,
+  "engines": { "node": ">=22", "pnpm": ">=9" },
+  "scripts": {
+    "dev": "concurrently -k -n bridge,ui -c cyan,magenta \"pnpm --filter @gsd/bridge dev\" \"pnpm --filter @gsd/ui dev\"",
+    "build": "pnpm --filter @gsd/shared build && pnpm --filter @gsd/bridge build && pnpm --filter @gsd/ui build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "concurrently": "^9.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}
