@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { healthRoutes } from './routes/health.js';
+import { runMigrations } from './db/migrate.js';
 
 const PORT = parseInt(process.env['GSD_BRIDGE_PORT'] ?? '7340', 10);
 const HOST = '127.0.0.1';
@@ -40,6 +41,9 @@ const isMain =
 
 if (isMain) {
   const app = await createServer();
+
+  runMigrations();
+  app.log.info('Database migrations complete');
 
   const shutdown = async (signal: string) => {
     app.log.info({ signal }, 'Received shutdown signal — closing server');
