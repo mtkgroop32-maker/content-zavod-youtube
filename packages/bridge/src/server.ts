@@ -5,7 +5,9 @@ import { healthRoutes } from './routes/health.js';
 import { lessonRoutes, seedFirstLesson } from './routes/lessons.js';
 import { loadAllManifests } from './manifests/loader.js';
 import { runMigrations } from './db/migrate.js';
-import { initBroadcast } from './ws/broadcast.js';
+import { initBroadcast, broadcast } from './ws/broadcast.js';
+import { startWatcher, stopWatcher, getPlanningDir } from './watcher/index.js';
+import { checkAndUnlock } from './unlock/engine.js';
 
 const PORT = parseInt(process.env['GSD_BRIDGE_PORT'] ?? '7340', 10);
 const HOST = '127.0.0.1';
@@ -52,19 +54,40 @@ const isMain =
 
 if (isMain) {
   const app = await createServer();
+  const planningDir = getPlanningDir();
 
+  // 1. DB migrations
   runMigrations();
   app.log.info('Database migrations complete');
 
+  // 2. Load lesson manifests into memory cache
   const manifestCount = loadAllManifests();
   app.log.info(`Loaded ${manifestCount} lesson manifest(s)`);
 
+  // 3. Seed first lesson as unlocked (idempotent)
   seedFirstLesson();
   app.log.info('First lesson seed complete');
+
+  // 4. Evaluate existing filesystem state — unlocks lessons silently (no WS clients yet)
+  checkAndUnlock(planningDir);
+  app.log.info('Initial unlock check complete');
+
+  // 5. Start file watcher — fires on every subsequent file change in planningDir
+  startWatcher((event, filePath) => {
+    broadcast({
+      type: 'FILE_CHANGED',
+      path: filePath,
+      event,
+      timestamp: Date.now(),
+    });
+    checkAndUnlock(planningDir);
+  });
+  app.log.info(`File watcher started on ${planningDir}`);
 
   const shutdown = async (signal: string) => {
     app.log.info({ signal }, 'Received shutdown signal — closing server');
     try {
+      await stopWatcher();
       await app.close();
       app.log.info('Server closed cleanly');
       process.exit(0);
@@ -78,6 +101,7 @@ if (isMain) {
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
 
   try {
+    // 6. Initialize broadcast module now that WebSocket server is live
     await app.listen({ port: PORT, host: HOST });
     initBroadcast(app.websocketServer);
     app.log.info(`GSD Bridge daemon listening on http://${HOST}:${PORT}`);
