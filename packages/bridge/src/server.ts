@@ -1,9 +1,11 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
+import websocket from '@fastify/websocket';
 import { healthRoutes } from './routes/health.js';
 import { lessonRoutes, seedFirstLesson } from './routes/lessons.js';
 import { loadAllManifests } from './manifests/loader.js';
 import { runMigrations } from './db/migrate.js';
+import { initBroadcast } from './ws/broadcast.js';
 
 const PORT = parseInt(process.env['GSD_BRIDGE_PORT'] ?? '7340', 10);
 const HOST = '127.0.0.1';
@@ -30,6 +32,12 @@ export async function createServer() {
     },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     credentials: true,
+  });
+
+  await app.register(websocket);
+
+  app.get('/ws', { websocket: true }, (socket) => {
+    socket.send(JSON.stringify({ type: 'PING' }));
   });
 
   await app.register(healthRoutes);
@@ -71,7 +79,9 @@ if (isMain) {
 
   try {
     await app.listen({ port: PORT, host: HOST });
+    initBroadcast(app.websocketServer);
     app.log.info(`GSD Bridge daemon listening on http://${HOST}:${PORT}`);
+    app.log.info('WebSocket broadcast initialized');
   } catch (err) {
     app.log.fatal({ err }, 'Failed to start server');
     process.exit(1);

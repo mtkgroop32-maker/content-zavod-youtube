@@ -1,0 +1,12 @@
+{
+  "id": "gsd-foundations-02",
+  "moduleId": "module-gsd-foundations",
+  "order": 2,
+  "title": "Your First GSD Plan",
+  "description": "Write a PLAN.md that makes your next step concrete — learn the five sections every GSD plan must have: objective, context, tasks, verification, and success criteria.",
+  "track": "gsd",
+  "estimatedMinutes": 20,
+  "unlockRule": { "type": "file_exists", "path": "PROJECT.md" },
+  "unlockDescription": "Complete the practice task in Lesson 1: create a .planning/ directory with PROJECT.md in any project on your machine.",
+  "tags": ["gsd", "planning", "plans", "methodology"]
+}

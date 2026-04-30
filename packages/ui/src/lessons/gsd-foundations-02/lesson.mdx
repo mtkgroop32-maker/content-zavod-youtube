@@ -1,0 +1,118 @@
+# Your First GSD Plan
+
+A GSD **plan** is the unit of work. Not a ticket. Not a Jira card. A plan is a
+structured promise to yourself: *this is what I will build, how I will verify it,
+and what done looks like.*
+
+Every plan lives in `.planning/phases/{phase-name}/{plan-number}-PLAN.md`.
+Every plan has exactly five sections.
+
+---
+
+## The Five Sections
+
+### 1. Objective
+
+One paragraph. What are you building and why does it matter?
+
+> "Build the manifest loader that reads and caches all lesson manifests at bridge
+> startup so the UI has data to render."
+
+No scope creep. No tangents. If you can't write a clean objective paragraph, you
+don't yet understand what you're building.
+
+### 2. Context
+
+Reference files the executor needs to read. Written as `@filepath` pointers:
+
+```
+<context>
+@.planning/research/ARCHITECTURE.md
+@.planning/research/STACK.md
+</context>
+```
+
+Context is pull, not push — list only what the executor needs, not everything
+that exists.
+
+### 3. Tasks
+
+Each task has:
+- A **name**
+- The **files** it touches
+- The exact **action** (code to write, command to run)
+- A **verify** step (command that proves it worked)
+- A **done** checklist (binary: yes/no)
+
+Tasks are ordered. Each task builds on the one before it.
+
+### 4. Verification
+
+A sequence of commands or checks that prove the *goal* was achieved — not just that
+the tasks completed. Verification is goal-backward: start from the success criterion
+and derive the check.
+
+### 5. Success Criteria
+
+Declarative, binary truths. Each item is either true or false. No "mostly works."
+
+```
+- GET /api/lessons returns an array with gsd-foundations-01 having status "unlocked"
+- pnpm -r typecheck exits 0
+- Bridge startup logs "Loaded 1 lesson manifest(s)"
+```
+
+---
+
+## Why Plans Work
+
+Plans eliminate the biggest productivity killer for solo developers: **mid-task drift**.
+
+Without a plan, you start building feature A, notice something wrong with module B,
+fix B, discover C needs updating, and three hours later you have four half-finished
+changes and a broken test suite.
+
+With a plan, you work the tasks in order, run the verification, and stop. The plan is
+the boundary. What's outside the plan goes in the parking lot.
+
+<GSDNote>
+  The plan is also the prompt. When you give a plan to Claude, you're not asking it
+  to figure out what to build — you're giving it a complete specification. The quality
+  of your plan directly determines the quality of the execution. Vague plans produce
+  vague code.
+</GSDNote>
+
+---
+
+## Plan Anti-Patterns
+
+**Over-scoped tasks** — A single task that touches 8 files is 8 tasks in disguise.
+Split it. Atomic tasks produce clean commits and make failures easy to diagnose.
+
+**Missing verification** — "It should work" is not verification. Write the exact
+command and the exact expected output.
+
+**Time estimates** — Never put hours or days in a plan. Time estimates are guesses
+dressed as facts. Focus on scope, not duration.
+
+**Vague done criteria** — "Authentication works" → not a criterion. "User can log in
+with email/password and receives a session token" → criterion.
+
+---
+
+<PracticeTask>
+  **Task: Write your first GSD plan**
+
+  1. Choose any small project — existing or new.
+  2. In `.planning/phases/01-foundation/`, create `01-01-PLAN.md`.
+  3. Give it all five sections:
+     - **Objective** — one paragraph, what you're building and why
+     - **Context** — at least one `@filepath` reference
+     - **Tasks** — at least two tasks with files, action, verify, and done
+     - **Verification** — at least one command that proves the goal was achieved
+     - **Success Criteria** — at least two binary true/false items
+  4. Commit it: `docs: add first GSD plan for 01-01`
+
+  When your plan exists, the *next* lesson unlocks. GSD detects real work — not
+  checkboxes.
+</PracticeTask>
