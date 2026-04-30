@@ -2,7 +2,7 @@
 
 **Project:** GSD Learning Platform
 **Initialized:** 2026-04-29
-**Current Phase:** 06 — Seed Content & Production Polish (Phase 05 complete)
+**Current Phase:** Complete — all 6 phases shipped (2026-04-30)
 **Context Budget:** 25
 
 ---
@@ -61,7 +61,7 @@
 
 ## Next Action
 
-Execute Phase 06 — run `gsd:plan-phase 6` then `gsd:execute-phase 6` to add seed content and production polish.
+All phases complete. Run `pnpm dev` to use the platform daily.
 
 ---
 
@@ -74,12 +74,17 @@ Execute Phase 06 — run `gsd:plan-phase 6` then `gsd:execute-phase 6` to add se
 | 03 | File Watcher & Unlock Engine | Complete |
 | 04 | GSD Context Dashboard Panel | Complete |
 | 05 | Learning Dashboard | Complete |
-| 06 | Seed Content & Production Polish | Not started |
+| 06 | Seed Content & Production Polish | Complete |
 
 ---
 
 ## Current Tasks
 
-- [x] 05-01: DashboardData types + GET /api/dashboard
-- [x] 05-02: Dashboard API client + store + DashboardPage component
-- [x] 05-03: Wire DashboardPage to / route + E2E verified
+- [x] 06-01: gsd-foundations-03 lesson content + manifest
+- [x] 06-02: DaemonStatus health indicator in header
+- [x] 06-03: README + production build fix + golden-path E2E
+- [x] Phase 06 planned (3 plans, 2 waves) (2026-04-30)
+- [x] Phase 06 executed
+  - [x] Plan 06-01: gsd-foundations-03 lesson — The Wave Execution Model (2026-04-30)
+  - [x] Plan 06-02: DaemonStatus health indicator in header (2026-04-30)
+  - [x] Plan 06-03: README + bridge build fix + Phase 06 E2E verified (2026-04-30)
