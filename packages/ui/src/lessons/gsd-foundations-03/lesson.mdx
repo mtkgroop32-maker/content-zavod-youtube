@@ -1,0 +1,107 @@
+# The Wave Execution Model
+
+A GSD **wave** is a group of tasks that can run simultaneously because none of them
+depend on each other. Waves turn a linear task list into a dependency graph — and
+dependency graphs are how you get work done fast without creating chaos.
+
+---
+
+## Why Waves?
+
+Imagine a plan with four tasks:
+
+- Task A: write shared TypeScript types
+- Task B: build the bridge API endpoint (needs A)
+- Task C: build the UI component (needs A)
+- Task D: wire B and C together + end-to-end test (needs B and C)
+
+Without waves, you work A → B → C → D sequentially. With waves:
+
+| Wave | Tasks | Can run in parallel? |
+|------|-------|---------------------|
+| 1 | A | Solo — everything depends on it |
+| 2 | B, C | Yes — both need A, but not each other |
+| 3 | D | Solo — needs B and C done first |
+
+Wave 2 is where the speed comes from. The gap between "plan done" and "phase done"
+shrinks the moment you stop executing tasks one at a time.
+
+---
+
+## The Atomic Commit Rule
+
+Every task gets exactly one commit. No more, no less.
+
+```bash
+feat(01-01): implement shared TypeScript types
+feat(01-02): bridge API endpoint for lessons
+feat(01-03): lesson list UI component
+feat(01-04): wire lessons route + Phase 01 E2E
+```
+
+**Why one commit per task?**
+
+- If a task breaks something, `git revert` hits only that task
+- The git log IS the execution history — no separate changelog needed
+- Each commit message matches a plan task, so you can trace any change back to its
+  plan in seconds
+
+The commit message format is `type(plan-id): what changed`. Never what you were
+thinking. Never "wip" or "fix stuff". The log must be readable by future-you at 3am.
+
+---
+
+## Context Budget During Execution
+
+As you execute a plan with Claude, the context budget climbs. GSD quality bands:
+
+| Budget | Quality | Action |
+|--------|---------|--------|
+| 0–30% | Peak | Execute freely |
+| 30–50% | Good | Finish current wave, then evaluate |
+| 50–70% | Degrading | Complete current task, stop |
+| 70%+ | Poor | Stop immediately, compact |
+
+The ContextPanel on the right side of this app reads your real context budget from
+`.planning/STATE.md`. Update it manually as you work — Claude doesn't track it for you.
+
+<GSDNote>
+  The context budget compounds across tools, files read, and code generated.
+  Reading a large file burns budget faster than you'd expect. Keep task context
+  lean: reference only what the executor needs, not everything that exists.
+</GSDNote>
+
+---
+
+## Deviation Handling
+
+Plans meet reality. Reality wins. When a task deviates:
+
+- **BUG found mid-task** — fix it immediately in the same commit. Note it in the plan summary.
+- **Missing piece (\< 5 min fix)** — implement it inline. Add a note.
+- **Blocking issue** — stop. Document what's blocking. Defer to backlog.
+
+Never silently work around a deviation. The plan summary is where you record what
+actually happened vs. what was planned. Future-you will thank you.
+
+---
+
+<PracticeTask>
+  **Task: Execute your first GSD plan**
+
+  You wrote a plan in Lesson 2. Now execute one task from it.
+
+  1. Open `.planning/phases/01-foundation/01-01-PLAN.md` in your editor.
+  2. Pick the first task.
+  3. Do exactly what the task says — no more, no less.
+  4. Verify using the task's verify step.
+  5. Commit: `feat(01-01): {task name from your plan}`
+
+  When you're done, update `STATE.md`:
+
+  ```markdown
+  **Context Budget:** 15
+  ```
+
+  The ContextPanel will reflect the new value within 5 seconds.
+</PracticeTask>

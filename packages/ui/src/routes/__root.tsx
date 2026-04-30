@@ -1,6 +1,7 @@
 import { Outlet } from '@tanstack/react-router';
 import { CourseTree } from '../components/CourseTree.js';
 import { ContextPanel } from '../components/ContextPanel.js';
+import { DaemonStatus } from '../components/DaemonStatus.js';
 
 export function RootComponent() {
   return (
@@ -28,6 +29,7 @@ export function RootComponent() {
         <h1 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: '#111827' }}>
           GSD Learning Platform
         </h1>
+        <DaemonStatus />
       </header>
 
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>

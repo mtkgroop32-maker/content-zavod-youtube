@@ -1,0 +1,15 @@
+{
+  "id": "gsd-foundations-03",
+  "moduleId": "module-gsd-foundations",
+  "order": 3,
+  "title": "The Wave Execution Model",
+  "description": "Discover how GSD groups tasks into independent waves so work can run in parallel — and why one commit per task keeps your git history clean and reversible.",
+  "track": "gsd",
+  "estimatedMinutes": 15,
+  "unlockRule": {
+    "type": "file_exists",
+    "path": "phases/01-foundation/01-01-PLAN.md"
+  },
+  "unlockDescription": "Complete the practice task in Lesson 2: write a GSD plan at .planning/phases/01-foundation/01-01-PLAN.md.",
+  "tags": ["gsd", "waves", "execution", "commits", "methodology"]
+}
