@@ -3,6 +3,7 @@ import cors from '@fastify/cors';
 import websocket from '@fastify/websocket';
 import { healthRoutes } from './routes/health.js';
 import { lessonRoutes, seedFirstLesson } from './routes/lessons.js';
+import { contextRoutes } from './routes/context.js';
 import { loadAllManifests } from './manifests/loader.js';
 import { runMigrations } from './db/migrate.js';
 import { initBroadcast, broadcast } from './ws/broadcast.js';
@@ -44,6 +45,7 @@ export async function createServer() {
 
   await app.register(healthRoutes);
   await app.register(lessonRoutes);
+  await app.register(contextRoutes);
 
   return app;
 }

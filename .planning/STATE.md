@@ -3,6 +3,7 @@
 **Project:** GSD Learning Platform
 **Initialized:** 2026-04-29
 **Current Phase:** 04 — GSD Context Dashboard Panel (Phase 03 complete)
+**Context Budget:** 25
 
 ---
 
@@ -47,7 +48,7 @@
 
 ## Next Action
 
-Execute Phase 04 — run `gsd:plan-phase 4` then `gsd:execute-phase 4` to build the GSD Context Dashboard Panel.
+Execute Phase 04 Wave 1 — run Plan 04-01 (state reader + context API).
 
 ---
 
@@ -58,6 +59,15 @@ Execute Phase 04 — run `gsd:plan-phase 4` then `gsd:execute-phase 4` to build 
 | 01 | Foundation | Complete |
 | 02 | Lesson System | Complete |
 | 03 | File Watcher & Unlock Engine | Complete |
-| 04 | GSD Context Dashboard Panel | Not started |
+| 04 | GSD Context Dashboard Panel | In progress |
 | 05 | Learning Dashboard | Not started |
 | 06 | Seed Content & Production Polish | Not started |
+
+---
+
+## Current Tasks
+
+- [ ] 04-01: State reader + context API route
+- [ ] 04-02: Watcher detects STATE.md changes
+- [ ] 04-03: UI context store + WebSocket handler
+- [ ] 04-04: ContextPanel component + root layout
