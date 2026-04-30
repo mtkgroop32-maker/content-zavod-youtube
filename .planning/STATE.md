@@ -22,7 +22,7 @@
   - [x] Plan 01-05: Vite React UI (2026-04-29)
 - [x] Phase 02 planned (5 plans, 3 waves) (2026-04-29)
   - [x] Plan 02-01: MDX pipeline + first lesson content
-  - [ ] Plan 02-02: Bridge lessons API + manifest loader + seed
+  - [x] Plan 02-02: Bridge lessons API + manifest loader + seed
   - [ ] Plan 02-03: Zustand lesson store + TanStack Query hooks
   - [ ] Plan 02-04: CourseTree + LessonViewer components + root layout
   - [ ] Plan 02-05: Lesson route wiring + Phase 02 end-to-end integration
@@ -41,7 +41,7 @@
 
 ## Next Action
 
-Execute Plan 02-02 — Bridge lessons API + manifest loader + seed.
+Execute Plan 02-03 — Zustand lesson store + TanStack Query hooks.
 
 ---
 
