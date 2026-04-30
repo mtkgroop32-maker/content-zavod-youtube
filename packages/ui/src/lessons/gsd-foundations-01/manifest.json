@@ -1,0 +1,12 @@
+{
+  "id": "gsd-foundations-01",
+  "moduleId": "module-gsd-foundations",
+  "order": 1,
+  "title": "What is GSD?",
+  "description": "An introduction to the Get Shit Done methodology — how phases, plans, and execution cycles work together.",
+  "track": "gsd",
+  "estimatedMinutes": 15,
+  "unlockRule": { "type": "manual" },
+  "unlockDescription": "This lesson is available immediately.",
+  "tags": ["gsd", "methodology", "foundations", "planning"]
+}

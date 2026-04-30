@@ -1,0 +1,68 @@
+# What is GSD?
+
+GSD — *Get Shit Done* — is a lightweight software development methodology designed
+for solo developers. It replaces "I'll figure it out as I go" with a structured loop:
+**plan → execute → verify → commit**.
+
+The entire GSD workflow lives in a `.planning/` directory in your project.
+
+---
+
+## The Core Loop
+
+Every GSD session follows the same four steps:
+
+1. **Plan** — write a `PLAN.md` describing exactly what you will build.
+2. **Execute** — work the plan. Change only what the plan says to change.
+3. **Verify** — run the checks listed in the plan.
+4. **Commit** — git commit referencing the plan number.
+
+---
+
+## The Context Budget
+
+One unique GSD concept: the **context budget**. When working with an AI assistant,
+the assistant has a finite context window. The context budget measures how much of
+that window your current session has consumed — expressed as 0–100%.
+
+```typescript
+interface GSDContextState {
+  activePhase: string;
+  phaseNumber: number;
+  contextBudget: number; // 0–100
+  tasks: TaskItem[];
+  lastUpdated: string;
+}
+```
+
+When budget reaches ~80%, compact your session and start fresh.
+
+<GSDNote>
+  GSD plans live in `.planning/phases/{phase-name}/{plan-number}-PLAN.md`. Each
+  plan has: objective, context, tasks, verification, and success criteria.
+</GSDNote>
+
+---
+
+<PracticeTask>
+  **Task: Initialize your `.planning/` directory**
+
+  1. Create a `.planning/` folder in any project root.
+  2. Create `PROJECT.md` with a one-paragraph description of what you are building.
+  3. Create `STATE.md` with:
+
+  ```markdown
+  # Project State
+
+  **Project:** My First GSD Project
+  **Current Phase:** 01 — Foundation
+
+  ## Next Action
+
+  Write the first plan.
+  ```
+
+  4. Commit both files: `docs: initialize .planning directory`
+
+  The next lesson unlocks automatically once your `.planning/PROJECT.md` exists.
+</PracticeTask>
