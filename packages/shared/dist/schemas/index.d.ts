@@ -135,5 +135,81 @@ export declare const ProgressRecordSchema: z.ZodObject<{
     completedAt: number | null;
     evidence: string | null;
 }>;
+export declare const ModuleStatSchema: z.ZodObject<{
+    moduleId: z.ZodString;
+    title: z.ZodString;
+    lessonCount: z.ZodNumber;
+    completedCount: z.ZodNumber;
+    unlockedCount: z.ZodNumber;
+    completionPct: z.ZodNumber;
+}, "strip", z.ZodTypeAny, {
+    moduleId: string;
+    title: string;
+    lessonCount: number;
+    completedCount: number;
+    unlockedCount: number;
+    completionPct: number;
+}, {
+    moduleId: string;
+    title: string;
+    lessonCount: number;
+    completedCount: number;
+    unlockedCount: number;
+    completionPct: number;
+}>;
+export declare const DashboardDataSchema: z.ZodObject<{
+    modules: z.ZodArray<z.ZodObject<{
+        moduleId: z.ZodString;
+        title: z.ZodString;
+        lessonCount: z.ZodNumber;
+        completedCount: z.ZodNumber;
+        unlockedCount: z.ZodNumber;
+        completionPct: z.ZodNumber;
+    }, "strip", z.ZodTypeAny, {
+        moduleId: string;
+        title: string;
+        lessonCount: number;
+        completedCount: number;
+        unlockedCount: number;
+        completionPct: number;
+    }, {
+        moduleId: string;
+        title: string;
+        lessonCount: number;
+        completedCount: number;
+        unlockedCount: number;
+        completionPct: number;
+    }>, "many">;
+    totalLessons: z.ZodNumber;
+    completedLessons: z.ZodNumber;
+    overallPct: z.ZodNumber;
+    continueLessonId: z.ZodNullable<z.ZodString>;
+}, "strip", z.ZodTypeAny, {
+    modules: {
+        moduleId: string;
+        title: string;
+        lessonCount: number;
+        completedCount: number;
+        unlockedCount: number;
+        completionPct: number;
+    }[];
+    totalLessons: number;
+    completedLessons: number;
+    overallPct: number;
+    continueLessonId: string | null;
+}, {
+    modules: {
+        moduleId: string;
+        title: string;
+        lessonCount: number;
+        completedCount: number;
+        unlockedCount: number;
+        completionPct: number;
+    }[];
+    totalLessons: number;
+    completedLessons: number;
+    overallPct: number;
+    continueLessonId: string | null;
+}>;
 export declare const WatchEventSchema: z.ZodType;
 //# sourceMappingURL=index.d.ts.map

@@ -77,6 +77,23 @@ export const ProgressRecordSchema = z.object({
   evidence: z.string().nullable(),
 });
 
+export const ModuleStatSchema = z.object({
+  moduleId: z.string(),
+  title: z.string(),
+  lessonCount: z.number().int().min(0),
+  completedCount: z.number().int().min(0),
+  unlockedCount: z.number().int().min(0),
+  completionPct: z.number().int().min(0).max(100),
+});
+
+export const DashboardDataSchema = z.object({
+  modules: z.array(ModuleStatSchema),
+  totalLessons: z.number().int().min(0),
+  completedLessons: z.number().int().min(0),
+  overallPct: z.number().int().min(0).max(100),
+  continueLessonId: z.string().nullable(),
+});
+
 export const WatchEventSchema: z.ZodType = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('LESSON_UNLOCKED'),
