@@ -2,6 +2,7 @@ import { WatchEventSchema } from '@gsd/shared';
 import type { WatchEvent } from '@gsd/shared';
 import { queryClient } from '../lib/queryClient.js';
 import { useLessonStore } from '../stores/lessonStore.js';
+import { useContextStore } from '../stores/contextStore.js';
 
 const WS_URL = 'ws://localhost:7340/ws';
 const RECONNECT_DELAY_MS = 5_000;
@@ -57,6 +58,11 @@ function handleEvent(event: WatchEvent): void {
       });
       void queryClient.invalidateQueries({ queryKey: ['lessons'] });
       void queryClient.invalidateQueries({ queryKey: ['lesson', event.lessonId] });
+      break;
+    }
+    case 'CONTEXT_UPDATED': {
+      useContextStore.getState().setContext(event.payload);
+      void queryClient.invalidateQueries({ queryKey: ['context'] });
       break;
     }
     case 'PING':

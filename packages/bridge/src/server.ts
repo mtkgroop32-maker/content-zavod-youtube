@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import websocket from '@fastify/websocket';
+import { resolve } from 'node:path';
 import { healthRoutes } from './routes/health.js';
 import { lessonRoutes, seedFirstLesson } from './routes/lessons.js';
 import { contextRoutes } from './routes/context.js';
@@ -9,6 +10,7 @@ import { runMigrations } from './db/migrate.js';
 import { initBroadcast, broadcast } from './ws/broadcast.js';
 import { startWatcher, stopWatcher, getPlanningDir } from './watcher/index.js';
 import { checkAndUnlock } from './unlock/engine.js';
+import { readGSDContext } from './state/reader.js';
 
 const PORT = parseInt(process.env['GSD_BRIDGE_PORT'] ?? '7340', 10);
 const HOST = '127.0.0.1';
@@ -83,6 +85,11 @@ if (isMain) {
       timestamp: Date.now(),
     });
     checkAndUnlock(planningDir);
+
+    if (resolve(filePath) === resolve(planningDir, 'STATE.md')) {
+      const context = readGSDContext(planningDir);
+      broadcast({ type: 'CONTEXT_UPDATED', payload: context, timestamp: Date.now() });
+    }
   });
   app.log.info(`File watcher started on ${planningDir}`);
 
