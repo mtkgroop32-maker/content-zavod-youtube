@@ -1,6 +1,8 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { healthRoutes } from './routes/health.js';
+import { lessonRoutes, seedFirstLesson } from './routes/lessons.js';
+import { loadAllManifests } from './manifests/loader.js';
 import { runMigrations } from './db/migrate.js';
 
 const PORT = parseInt(process.env['GSD_BRIDGE_PORT'] ?? '7340', 10);
@@ -31,6 +33,7 @@ export async function createServer() {
   });
 
   await app.register(healthRoutes);
+  await app.register(lessonRoutes);
 
   return app;
 }
@@ -44,6 +47,12 @@ if (isMain) {
 
   runMigrations();
   app.log.info('Database migrations complete');
+
+  const manifestCount = loadAllManifests();
+  app.log.info(`Loaded ${manifestCount} lesson manifest(s)`);
+
+  seedFirstLesson();
+  app.log.info('First lesson seed complete');
 
   const shutdown = async (signal: string) => {
     app.log.info({ signal }, 'Received shutdown signal — closing server');

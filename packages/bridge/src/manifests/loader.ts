@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 // Resolves to packages/ui/src/lessons/ from packages/bridge/src/manifests/
-const LESSONS_DIR = resolve(__dirname, '../../../../ui/src/lessons');
+const LESSONS_DIR = resolve(__dirname, '../../../ui/src/lessons');
 
 const manifestCache = new Map<string, LessonManifest>();
 
