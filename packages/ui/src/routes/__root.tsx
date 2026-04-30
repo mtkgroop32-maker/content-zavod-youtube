@@ -1,5 +1,6 @@
 import { Outlet } from '@tanstack/react-router';
 import { CourseTree } from '../components/CourseTree.js';
+import { ContextPanel } from '../components/ContextPanel.js';
 
 export function RootComponent() {
   return (
@@ -46,6 +47,8 @@ export function RootComponent() {
         <main style={{ flex: 1, overflowY: 'auto', padding: '32px 40px' }}>
           <Outlet />
         </main>
+
+        <ContextPanel />
       </div>
     </div>
   );
