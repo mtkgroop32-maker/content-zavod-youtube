@@ -1,9 +1,9 @@
 # PROJECT STATE
 
 ## Current Position
-- **Active Milestone:** 4 — Visual Asset & TTS Pipeline
-- **Active Slice:** 4.1 — Audio Generation (ElevenLabs)
-- **Active Task:** None (Milestone 3 complete, ready to begin Milestone 4)
+- **Active Milestone:** 5 — Remotion Assembly Engine
+- **Active Slice:** 5.1 — Scene Components
+- **Active Task:** None (Milestone 4 complete, ready to begin Milestone 5)
 
 ## Completed Milestones
 | # | Name | Completed |
@@ -11,39 +11,43 @@
 | 1 | Core Infrastructure & Tooling Setup | 2026-05-09 |
 | 2 | Niche Intelligence Module (NIM) | 2026-05-09 |
 | 3 | Creative Writing & US Localization Engine | 2026-05-09 |
+| 4 | Visual Asset & TTS Pipeline | 2026-05-09 |
 
 ## Key Decisions
 | Date | Decision | Rationale |
 |---|---|---|
-| 2026-05-09 | Manual Next.js scaffold | Space in dir name breaks create-next-app |
-| 2026-05-09 | typescript-eslint flat config | eslint-config-next circular ref in ESLint 9 |
-| 2026-05-09 | Firecrawl scrape + AI SDK generateObject for NIM | API-first approach |
-| 2026-05-09 | vi.hoisted() + class mock for FirecrawlApp | vi.fn().mockImplementation(arrow) not constructable in Vitest 4 |
-| 2026-05-09 | Single generateObject call for script synthesis | One strong prompt > fragile multi-step chain |
-| 2026-05-09 | gpt-4o for script synthesis, gpt-4o-mini for NIM analysis | Quality/cost tradeoff |
+| 2026-05-09 | ElevenLabs SDK directly (not Vercel AI SDK) | Vercel AI SDK speech support uncertain for ElevenLabs |
+| 2026-05-09 | gpt-image-1 has no seed param | API researched before coding; consistency via deterministic prompts |
+| 2026-05-09 | Audio duration = estimated (125 wpm) | No extra dep; accurate enough for scene timing |
+| 2026-05-09 | generateSceneAssets runs audio + image in parallel | Promise.all for performance |
+| 2026-05-09 | vi.hoisted + class mock + node:fs mock | Pattern established for Vitest 4 |
 
-## Installed Versions
+## Installed Versions (full)
 - next: 16.2.6 | react/react-dom: 18.3.1
 - remotion / @remotion/cli: 4.0.459
 - prisma / @prisma/client: 7.8.0
 - @mendable/firecrawl-js: 4.22.2
 - ai: 6.0.177 | @ai-sdk/openai: 3.0.63
 - zod: 4.4.3 | vitest: 4.1.5
+- @elevenlabs/elevenlabs-js: 2.46.0
+- openai: 6.37.0
 - typescript: 6.0.3
 
 ## Test Suite Status
-- `npm run test`: **19/19 passing** (9 NIM + 10 Script)
+- `npm run test`: **32/32 passing** (9 NIM + 10 Script + 13 Assets)
 
 ## Public APIs
 - `getNicheIntelligence(url)` → `NimResult` (`@/pipeline/nim`)
-- `synthesizeScript(idea, options?)` → `ScriptOutput` (`@/pipeline/script-synthesizer`)
+- `synthesizeScript(idea, opts?)` → `ScriptOutput` (`@/pipeline/script-synthesizer`)
+- `generateSceneAssets(sceneId, text, imagePrompt)` → `SceneAssets` (`@/pipeline/assets`)
+- `generateAudio(text, sceneId)` → `AudioResult` (`@/pipeline/assets/tts`)
+- `generateImage(prompt, sceneId)` → `ImageResult` (`@/pipeline/assets/image-gen`)
 
 ## Blockers
-- **Milestone 4:** Needs `ELEVENLABS_API_KEY` (set in .env ✓) + GPT-Image-2 via OpenAI API
-- **Live end-to-end test:** All 3 API keys now present in .env
+- **Milestone 5:** Remotion render needs Node.js-compatible renderer + ffmpeg available
 
 ## Notes
-- ScriptSchema hook field: max 150 chars, enforced by Zod
-- Banned phrases in system prompt: "In today's video", "Welcome back", "Hey guys", etc.
-- Banned AI words: "delve", "crucial", "game-changer", "leverage", "robust", "empower", "utilize", "transformative"
-- Prisma client: `src/generated/prisma/`; DB: `prisma/dev.db`
+- ElevenLabs voice ID: `JBFqnCBsd6RMkjVDRZzb` (Adam, neutral US male)
+- Audio files: `public/assets/audio/{sceneId}.mp3`
+- Image files: `public/assets/images/{sceneId}.png`
+- Image size: 1536x1024 (landscape) for video backgrounds

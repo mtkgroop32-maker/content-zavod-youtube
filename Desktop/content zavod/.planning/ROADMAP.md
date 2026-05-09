@@ -60,12 +60,16 @@
 ## Milestone 4: Visual Asset & TTS Pipeline
 > Goal: Generate and persist audio + image assets for each scene.
 
-- [ ] **Slice 4.1: Audio Generation (ElevenLabs)**
-  - [ ] Task 4.1.1 — TTS service via Vercel AI SDK, saves `.mp3` + duration
-- [ ] **Slice 4.2: Asset Generator (Characters & Backgrounds)**
-  - [ ] Task 4.2.1 — GPT-Image-2 module with seed parameter for character consistency
-  - **Must-Haves:**
-    - Scripts save `.mp3` and `.png` to `public/assets/`
+- [x] **Slice 4.1: Audio Generation (ElevenLabs)** ✓ 2026-05-09
+  - [x] Task 4.1.1 — `generateAudio(text, sceneId)` via `@elevenlabs/elevenlabs-js` eleven_turbo_v2_5
+  - Note: Used ElevenLabs SDK directly (not Vercel AI SDK) — most reliable path
+- [x] **Slice 4.2: Asset Generator (Characters & Backgrounds)** ✓ 2026-05-09
+  - [x] Task 4.2.1 — `generateImage(prompt, sceneId)` via openai gpt-image-1 + b64_json decode
+  - Note: gpt-image-1 has NO seed param; consistency via deterministic prompt storage
+  - **Must-Haves:** ALL PASSED
+    - ✓ `.mp3` files saved to `public/assets/audio/`
+    - ✓ `.png` files saved to `public/assets/images/`
+    - ✓ 32/32 tests green | `npm run lint` passes
 
 ---
 
