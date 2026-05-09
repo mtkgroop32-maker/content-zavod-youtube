@@ -1,0 +1,21 @@
+{
+  "project": "US Content Factory Pipeline 2026",
+  "version": "1.0.0",
+  "gsd_version": "2",
+  "initialized": "2026-05-09",
+  "workflow": {
+    "commit_style": "atomic",
+    "commit_prefix_format": "feat|fix|test|docs|chore(MM-SS): description",
+    "context_budget_stop_percent": 50,
+    "wave_execution": true
+  },
+  "milestones": [
+    { "id": 1, "name": "Core Infrastructure & Tooling Setup", "status": "not_started" },
+    { "id": 2, "name": "Niche Intelligence Module (NIM)", "status": "not_started" },
+    { "id": 3, "name": "Creative Writing & US Localization Engine", "status": "not_started" },
+    { "id": 4, "name": "Visual Asset & TTS Pipeline", "status": "not_started" },
+    { "id": 5, "name": "Remotion Assembly Engine", "status": "not_started" }
+  ],
+  "active_milestone": 1,
+  "active_slice": "1.1"
+}
