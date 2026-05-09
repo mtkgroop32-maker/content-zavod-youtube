@@ -11,28 +11,37 @@
     "remotion:render": "npx remotion render src/remotion/index.ts MainComposition out/video.mp4",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^3.0.63",
+    "@mendable/firecrawl-js": "^4.22.2",
     "@prisma/client": "^7.8.0",
     "@remotion/cli": "^4.0.459",
+    "ai": "^6.0.177",
     "dotenv": "^17.4.2",
     "next": "^16.2.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.459"
+    "remotion": "^4.0.459",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
     "@types/node": "^25.6.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@vitest/coverage-v8": "^4.1.5",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.6",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.8.3",
     "prisma": "^7.8.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.59.2"
+    "typescript-eslint": "^8.59.2",
+    "vitest": "^4.1.5"
   }
 }
