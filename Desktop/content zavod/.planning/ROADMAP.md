@@ -29,11 +29,15 @@
 ## Milestone 2: Niche Intelligence Module (NIM)
 > Goal: Extract structured content intelligence from YouTube URLs.
 
-- [ ] **Slice 2.1: YouTube Transcript Extractor**
-  - [ ] Task 2.1.1 — Node.js service using Firecrawl to extract transcripts by URL
-  - [ ] Task 2.1.2 — `extract` integration to pull hooks and structure from transcript text
-  - **Must-Haves:**
-    - Module returns JSON: `{ hook, core_concept, pacing_metrics }`
+- [x] **Slice 2.1: YouTube Transcript Extractor** ✓ 2026-05-09
+  - [x] Task 2.1.1 — `extractTranscript(url)` via Firecrawl scrapeUrl + markdown format
+  - [x] Task 2.1.2 — `analyzeContent(transcript)` via Vercel AI SDK generateObject + Zod schema
+  - [x] Task 2.1.3 — `getNicheIntelligence(url)` public API with YouTube URL validation
+  - **Must-Haves:** ALL PASSED
+    - ✓ Module returns `{ hook, core_concept, pacing_metrics }` (NimResult interface)
+    - ✓ 9/9 unit tests green with mocked Firecrawl + AI SDK
+    - ✓ TranscriptError thrown for empty/missing transcript
+    - ✓ `npm run lint` passes
 
 ---
 
