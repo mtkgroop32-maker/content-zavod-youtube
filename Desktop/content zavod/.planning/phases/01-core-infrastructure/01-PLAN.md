@@ -40,12 +40,12 @@ What must be TRUE when this milestone is done:
   - `npm run build` → must exit 0
   - Confirm `src/remotion/` directory exists (placeholder composition)
 
-## Must-Haves (acceptance criteria)
-- [ ] `package.json` has `remotion:studio` and `remotion:render` scripts
-- [ ] `npm run build` exits 0
-- [ ] `.env.example` exists with all 3 API key placeholders
-- [ ] `prisma/schema.prisma` defines `Episode` and `Asset` models
-- [ ] `npm run lint` passes
+## Must-Haves (acceptance criteria) — ALL PASSED ✓ 2026-05-09
+- [x] `package.json` has `remotion:studio` and `remotion:render` scripts
+- [x] `npm run build` exits 0
+- [x] `.env.example` exists with all 3 API key placeholders
+- [x] `prisma/schema.prisma` defines `Episode` and `Asset` models
+- [x] `npm run lint` passes
 
 ## Commit Pattern
 ```

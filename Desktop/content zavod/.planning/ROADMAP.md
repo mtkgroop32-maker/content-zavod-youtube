@@ -10,14 +10,19 @@
 ## Milestone 1: Core Infrastructure & Tooling Setup
 > Goal: Runnable Next.js/Node.js project with TypeScript, Remotion, and API key scaffolding.
 
-- [ ] **Slice 1.1: Project Initialization**
-  - [ ] Task 1.1.1 — Init Next.js/Node.js project with TypeScript + Remotion
-  - [ ] Task 1.1.2 — Configure `.env.example` for ElevenLabs, OpenAI, Firecrawl keys
-  - [ ] Task 1.1.3 — Set up ESLint + Prettier
-  - [ ] Task 1.1.4 — Configure Prisma + SQLite schema (state machine DB)
-  - **Must-Haves:**
-    - `package.json` contains scripts for Remotion player and render
-    - `npm run build` passes without errors
+- [x] **Slice 1.1: Project Initialization** ✓ 2026-05-09
+  - [x] Task 1.1.1 — Init Next.js 16 + TypeScript scaffold (manual, space in dir name)
+  - [x] Task 1.1.2 — Install Remotion 4.0.459 + placeholder composition
+  - [x] Task 1.1.3 — Set up ESLint (typescript-eslint flat config) + Prettier
+  - [x] Task 1.1.4 — Configure .env.example for ElevenLabs, OpenAI, Firecrawl
+  - [x] Task 1.1.5 — Configure Prisma 7 + SQLite schema (Episode + Asset models)
+  - [x] Task 1.1.6 — Run initial migration + generate Prisma client
+  - **Must-Haves:** ALL PASSED
+    - ✓ `package.json` has `remotion:studio` and `remotion:render` scripts
+    - ✓ `npm run build` exits 0 (Next.js 16, Turbopack)
+    - ✓ `.env.example` documents all 3 API key placeholders + DATABASE_URL
+    - ✓ `prisma/schema.prisma` defines `Episode` and `Asset` models
+    - ✓ `npm run lint` passes (0 errors)
 
 ---
 
