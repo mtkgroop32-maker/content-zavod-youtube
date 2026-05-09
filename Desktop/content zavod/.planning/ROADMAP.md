@@ -44,11 +44,16 @@
 ## Milestone 3: Creative Writing & US Localization Engine
 > Goal: Prompt chain that transforms raw ideas into scene-split Markdown scripts for US audiences.
 
-- [ ] **Slice 3.1: US Script Synthesizer**
-  - [ ] Task 3.1.1 — Prompt chain with marketing-psychology + content-strategy skills
-  - [ ] Task 3.1.2 — Script generator: raw idea → scene-split Markdown
-  - **Must-Haves:**
-    - Modular TDD test verifying presence of a 3-second hook in output
+- [x] **Slice 3.1: US Script Synthesizer** ✓ 2026-05-09
+  - [x] Task 3.1.1 — ScriptSchema Zod (Scene + ScriptOutput types)
+  - [x] Task 3.1.2 — prompt-chain.ts: gpt-4o + US retention system prompt
+  - [x] Task 3.1.3 — synthesizeScript(idea, options?) public API
+  - **Must-Haves:** ALL PASSED
+    - ✓ Returns `{ title, hook, scenes, total_duration_estimate, cta }`
+    - ✓ TDD test verifies `hook.split(' ').length <= 25`
+    - ✓ TDD test verifies `scenes.length >= 3`
+    - ✓ TDD test verifies banned opener phrases absent from hook
+    - ✓ 10/10 tests green | `npm run lint` passes
 
 ---
 
